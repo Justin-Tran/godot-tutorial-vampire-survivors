@@ -5,15 +5,14 @@ extends Area2D
 @onready var collision = $CollisionShape2D
 @onready var disableTimer = $DisableTimer
 
-# signal is a built-in condition for node type
-signal hurt(damage)
+signal hurt(damage) # defining a custom signal here - Signal Up & Call Down
 
 func _on_area_entered(area: Area2D) -> void:
-	if area.is_in_group("attack"):
-		if  not area.get("damage") == null:
+	if area.is_in_group("attack"): # if area that entered is a hitbox
+		if not area.get("damage") == null:
 			match HurtBoxType:
 				0: # Cooldown
-						collision.call_deferred("set", "disabled", true) # bug if just set collision to disable
+						collision.call_deferred("set", "disabled", true) # disable hurtbox collision
 						disableTimer.start()
 				1: # HitOnce
 					pass # come back to later
@@ -21,8 +20,8 @@ func _on_area_entered(area: Area2D) -> void:
 					if area.has_method("tempdisable"):
 						area.tempdisable()
 			var damage = area.damage
-			emit_signal("hurt", damage)
+			emit_signal("hurt", damage) # calling custom signal here
 
 
 func _on_disable_timer_timeout() -> void:
-	collision.call_deferred("set", "disabled", false)
+	collision.call_deferred("set", "disabled", false) # reenable hurtbox collision
