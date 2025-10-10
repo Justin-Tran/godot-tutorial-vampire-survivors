@@ -1,3 +1,31 @@
-.godot/shader_cache/*
-.godot/editor/*
+# dot-specific cache and editor data
+.godot/
+
+# macOS system file
+.DS_Store
+
+# Temporary files
+*.tmp
+
+# Exported binaries and builds
+export/
+bin/
+*.exe
+*.dll
+*.app
+*.pck
+*.dmg
+*.tar
+*.zip
+
+# User & OS junk files
+Thumbs.db
+desktop.ini
+
+# Godot-generated import folders (for imported assets)
+.import/
+
+# VSCode or JetBrains IDE folders, if you use those
+.vscode/
+.idea/
 
