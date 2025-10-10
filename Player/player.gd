@@ -1,7 +1,9 @@
 extends CharacterBody2D
 
 
-var movement_speed = 40.0
+@export var movement_speed = 40.0
+@export var hp = 80
+
 @onready var sprite = $Sprite2D
 @onready var walkTimer = $WalkTimer
 
@@ -27,3 +29,8 @@ func movement():
 	
 	velocity = mov.normalized()*movement_speed # movement_speed is how many pixels it will move per frame 
 	move_and_slide()
+
+
+func _on_hurt_box_hurt(damage: Variant) -> void:
+	hp -= damage
+	print("Player HP: " + str(hp))
