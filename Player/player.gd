@@ -8,8 +8,8 @@ extends CharacterBody2D
 var iceSpear = preload("res://Player/Attack/ice_spear.tscn")
 
 # Attack Nodes
-@onready var iceSpearTimer = $Attack/IceSpearTimer
-@onready var iceSpearAttackTimer = $Attack/IceSpearTimer/IceSpearAttackTimer
+@onready var iceSpearReloadTimer = $Attack/IceSpearReloadTimer
+@onready var iceSpearAttackTimer = $Attack/IceSpearReloadTimer/IceSpearAttackTimer
 
 # Ice Spear
 var icespear_ammo = 0
@@ -54,9 +54,9 @@ func movement():
 
 func attack() -> void:
 	if icespear_level > 0:
-		iceSpearTimer.wait_time = icespear_attackspeed
-		if iceSpearTimer.is_stopped():
-			iceSpearTimer.start()
+		iceSpearReloadTimer.wait_time = icespear_attackspeed
+		if iceSpearReloadTimer.is_stopped():
+			iceSpearReloadTimer.start()
 
 func _on_hurt_box_hurt(damage: Variant) -> void:
 	hp -= damage

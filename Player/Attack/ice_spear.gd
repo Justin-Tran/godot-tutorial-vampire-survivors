@@ -25,7 +25,7 @@ func _ready() -> void:
 	
 	# makes ice spear grow over time
 	var tween = create_tween()
-	tween.tween_property(self, "scale", Vector2(1,1)*attack_size,1).set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_OUT)
+	tween.tween_property(self, "scale", Vector2(1,1)*attack_size,1.2).set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_OUT)
 	tween.play()
 
 func _physics_process(delta: float) -> void:
